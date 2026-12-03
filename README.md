@@ -14,6 +14,7 @@ Teste: `python src/predict.py --age 17 --studytime 2 --absences 4 --G1 12 --G2 1
 - As médias por categoria crescente de estudo foram 10,84; 12,09; 13,23 e 13,06. Isso indica associação, não causalidade.
 - A correlação entre faltas e nota final foi -0,091, uma associação linear negativa fraca.
 - A regressão linear foi selecionada pelo MAE médio na validação cruzada (0,819175 contra 0,819565 da Random Forest). No teste, obteve MAE de 0,748 e R² de 0,859. A Random Forest teve MAE de teste ligeiramente menor (0,716), mas a seleção foi feita exclusivamente pela validação no treino. A diferença de validação é muito pequena.
+- A análise de outliers pelo método IQR identificou 79 ocorrências de valores extremos: 1 na idade, 21 nas faltas, 16 em G1, 25 em G2 e 16 em G3. Um estudante pode aparecer em mais de uma contagem. Os valores extremos válidos foram mantidos por representarem situações possíveis no contexto escolar, preservando os 649 registros.
 ## Limitações
 Dados históricos de duas escolas portuguesas; não representam todos os estudantes. Previsão após G2, não no início do ano. Não utilizar para decisões individuais de alto impacto.
 ## Trabalhos futuros
