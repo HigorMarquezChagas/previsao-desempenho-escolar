@@ -17,5 +17,6 @@ Teste: `python src/predict.py --age 17 --studytime 2 --absences 4 --G1 12 --G2 1
 - A análise de outliers pelo método IQR identificou 79 ocorrências de valores extremos: 1 na idade, 21 nas faltas, 16 em G1, 25 em G2 e 16 em G3. Um estudante pode aparecer em mais de uma contagem. Os valores extremos válidos foram mantidos por representarem situações possíveis no contexto escolar, preservando os 649 registros.
 ## Limitações
 Dados históricos de duas escolas portuguesas; não representam todos os estudantes. Previsão após G2, não no início do ano. Não utilizar para decisões individuais de alto impacto.
+A regressão linear pode gerar valores fora da escala escolar. A função `prever()` limita a previsão ao intervalo de 0 a 20. As métricas apresentadas foram calculadas com as previsões originais, sem esse ajuste. O script recebe notas anteriores inteiras, conforme a base de dados.
 ## Trabalhos futuros
 Validar em outras escolas e comparar modelos sem notas anteriores.
