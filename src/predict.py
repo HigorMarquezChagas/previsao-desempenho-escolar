@@ -5,7 +5,8 @@ import joblib
 def prever(age,studytime,absences,G1,G2):
     modelo=joblib.load(Path(__file__).resolve().parents[1]/'modelos/melhor_modelo.joblib')
     dados=pd.DataFrame([[age,studytime,absences,G1,G2]],columns=['age','studytime','absences','G1','G2'])
-    return float(modelo.predict(dados)[0])
+    previsao = float(modelo.predict(dados)[0])
+    return min(max(previsao, 0.0), 20.0)
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     for campo in ['age','studytime','absences','G1','G2']:
